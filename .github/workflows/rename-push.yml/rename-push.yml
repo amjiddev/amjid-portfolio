@@ -1,0 +1,23 @@
+name: Rename portfolio to index (push)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename portfolio file to index.html
+        run: |
+          git config user.name "amjiddev"
+          git config user.email "amjiddev@users.noreply.github.com"
+          if [ -f muhammad-amjid-portfolio.html ]; then
+            git mv muhammad-amjid-portfolio.html index.html
+            git commit -m "Rename muhammad-amjid-portfolio.html to index.html"
+            git push
+          else
+            echo "Portfolio file already renamed; nothing to do."
+          fi
